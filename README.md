@@ -70,11 +70,14 @@ cosine. No benchmark labels were used for training or selection.
 | ArguAna | 0.61278 | 0.59499 | +0.01779 |
 | TRECCOVID | 0.72880 | 0.66596 | +0.06284 |
 | QuoraRetrieval | 0.88742 | 0.88786 | -0.00044 |
-| Seven-task macro | 0.557256 | 0.541140 | +0.016116 |
+| DBPedia | 0.37854 | 0.38971 | -0.01117 |
+| Eight-task macro | 0.534916 | 0.522211 | +0.012705 |
 
-The seven-task macro deltas are also positive for MAP@100 (+0.007236),
-Recall@100 (+0.007387), and Recall@1000 (+0.008387). Full DBPedia evaluation is
-currently running and is not claimed as complete in this version of the report.
+The frozen eight-task gate passes. Macro deltas are also positive for MAP@100
+(+0.005841), Recall@100 (+0.005149), and Recall@1000 (+0.006207), with five
+NDCG@10 task wins. The bounded claim is a learned document-side structural
+separator adaptation within the dense bi-encoder family, not a replacement for
+all dense retrieval methods.
 
 ## Training and exposure disclosure
 
@@ -83,20 +86,22 @@ from the public S2ORC derivative identified in [REPRODUCIBILITY.md](REPRODUCIBIL
 The artifact was trained once with no validation selection, benchmark training,
 negative mining, or post-training tuning.
 
-Across the seven completed full tasks, exact benchmark-query and complete
+Across the eight completed full tasks, exact benchmark-query and complete
 serialized-document overlap are zero. Corpus-only text exposures are retained
 and disclosed by task rather than removed: six on TREC-COVID and six across the
-four-task SciFact/NFCorpus/FiQA/SCIDOCS evaluation history. The model never
-receives qrels and does not change inference when an exposure is disclosed.
+four-task SciFact/NFCorpus/FiQA/SCIDOCS evaluation history; DBPedia has zero
+exact text exposure. The model never receives qrels and does not change
+inference when an exposure is disclosed.
 
 ## Limitations
 
 - Input length is limited to 512 tokens; late document evidence may be truncated.
-- FiQA2018 and QuoraRetrieval currently show small NDCG@10 regressions versus the
-  same-encoder plain control.
+- FiQA2018, QuoraRetrieval, and DBPedia regress in NDCG@10 versus the
+  same-encoder plain control; DBPedia is the largest regression at -0.01117.
 - Document encoding is slower than plain BGE because boundary-aware tokenization
   creates a different contextual input, although the index stores the same one
-  float32 vector per document.
+  float32 vector per document. Full DBPedia took 10:32:13 versus 7:00:37 for the
+  control, a 1.50x wall-time ratio.
 - The released representation is English-only and inherits the base model's
   limitations.
 - S2ORC source text remains governed by its upstream dataset and paper licenses;

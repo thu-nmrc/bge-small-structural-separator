@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+reproduced_artifacts/
+training/s2orc_first4096.jsonl
+training/s2orc_first4096.manifest.json

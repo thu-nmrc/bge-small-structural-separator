@@ -33,6 +33,28 @@ The base encoder is not duplicated here. Load the immutable base revision in
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md), verify the artifact hash, and replace
 only vocabulary row 3.
 
+## Inference
+
+```python
+from structural_separator import StructuralSeparatorEncoder
+
+encoder = StructuralSeparatorEncoder(device="cpu")
+query_vectors = encoder.encode_queries(["What evidence supports the claim?"])
+document_vectors = encoder.encode_documents(
+    [
+        {
+            "title": "Study title",
+            "text": "The first finding. The second finding.",
+        }
+    ]
+)
+scores = query_vectors @ document_vectors.T
+```
+
+Both outputs are normalized 384-dimensional float32 vectors. Retrieval is one
+cosine over all document vectors; the package does not add a fusion, routing,
+reranking, or candidate-frontier layer.
+
 ## Current full-task evidence
 
 All values below are official MTEB 2.18.1 NDCG@10. The control is the same base

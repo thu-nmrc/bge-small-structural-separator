@@ -79,6 +79,30 @@ NDCG@10 task wins. The bounded claim is a learned document-side structural
 separator adaptation within the dense bi-encoder family, not a replacement for
 all dense retrieval methods.
 
+### Frozen English-v2 Retrieval extension
+
+After the BEIR8 decision, six missing official `MTEB(eng, v2)` Retrieval tasks
+were preregistered and run in one command for H216, followed by the exact same
+six-task plain-BGE control. No intermediate stopping or tuning was allowed.
+
+| Task | Structural separator | Plain BGE control | Delta |
+| --- | ---: | ---: | ---: |
+| CQADupstackGamingRetrieval | 0.55595 | 0.54502 | +0.01093 |
+| CQADupstackUnixRetrieval | 0.36641 | 0.36261 | +0.00380 |
+| ClimateFEVERHardNegatives | 0.24971 | 0.28700 | -0.03729 |
+| FEVERHardNegatives | 0.83260 | 0.85164 | -0.01904 |
+| HotpotQAHardNegatives | 0.68712 | 0.70091 | -0.01379 |
+| Touche2020Retrieval.v3 | 0.54798 | 0.55882 | -0.01084 |
+| Six-task extension macro | 0.539962 | 0.551000 | -0.011038 |
+| Official ten-task macro | 0.517759 | 0.514904 | +0.002855 |
+
+The preregistered broad-support condition fails: H216 wins two of the six new
+tasks, and all four extension macro metrics are negative (NDCG@10 -0.011038,
+MAP@100 -0.005982, Recall@100 -0.004165, Recall@1000 -0.004032). Across all ten
+official English-v2 Retrieval tasks, H216 is slightly positive on all four macro
+metrics, but this does not rescue a broad-transfer claim. The innovation claim
+remains bounded to the separate BEIR8 structure-native evidence above.
+
 ## Training and exposure disclosure
 
 Training uses 4,096 citation-context/abstract pairs selected deterministically
@@ -96,12 +120,15 @@ inference when an exposure is disclosed.
 ## Limitations
 
 - Input length is limited to 512 tokens; late document evidence may be truncated.
-- FiQA2018, QuoraRetrieval, and DBPedia regress in NDCG@10 versus the
-  same-encoder plain control; DBPedia is the largest regression at -0.01117.
+- FiQA2018, QuoraRetrieval, DBPedia, ClimateFEVERHardNegatives,
+  FEVERHardNegatives, HotpotQAHardNegatives, and Touche2020Retrieval.v3 regress
+  in NDCG@10 versus the same-encoder plain control. The preregistered six-task
+  extension macro also regresses, so broad unseen-task superiority is falsified.
 - Document encoding is slower than plain BGE because boundary-aware tokenization
   creates a different contextual input, although the index stores the same one
   float32 vector per document. Full DBPedia took 10:32:13 versus 7:00:37 for the
-  control, a 1.50x wall-time ratio.
+  control, a 1.50x wall-time ratio. The six-task English-v2 extension took
+  4:37:35 versus 3:42:00, a 1.25x ratio.
 - The released representation is English-only and inherits the base model's
   limitations.
 - S2ORC source text remains governed by its upstream dataset and paper licenses;

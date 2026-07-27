@@ -22,6 +22,11 @@ query is the exact no-instruction BGE vector. Matching is one all-document
 cosine search. See [ALGORITHM.md](ALGORITHM.md) for the complete definition and
 non-fusion certificate.
 
+For a self-contained explanation of the motivation, novelty, training
+objective, controlled evaluation, falsification result, and related work, see
+[METHOD_CARD.md](METHOD_CARD.md). There is no archival paper for this release;
+the method card is the public technical note for the implementation.
+
 ## Artifacts
 
 | File | Purpose | SHA-256 |

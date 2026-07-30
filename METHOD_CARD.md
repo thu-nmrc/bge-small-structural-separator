@@ -74,10 +74,12 @@ Retrieval uses one score:
 score(q, d) = Q(q) dot D(d)
 ```
 
-The index is one float32 row per document. Exact blockwise search scores every
-document; blocking changes memory use, not the matching function or candidate
-set. The executable definition, including truncation and deterministic
-tie-breaking, is in [ALGORITHM.md](ALGORITHM.md).
+The method contract is one float32 row per document and one cosine per
+query-document pair. The MTEB registration uses the standard `EncoderProtocol`,
+so MTEB owns caching, search blocking, top-k selection, and reranking. The
+frozen research results use exact all-document scoring; their execution
+schedule and tie handling are recorded separately in
+[ALGORITHM.md](ALGORITHM.md).
 
 ## What Is New
 

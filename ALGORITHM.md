@@ -25,10 +25,16 @@ ranks every document by the single cosine:
 score(q, d) = normalize(BGE(q))[CLS] dot normalize(BGE(separator_serialize(d)))[CLS]
 ```
 
-The exact index is a float32 matrix with one row per document. Evaluation uses
-fixed 4,096-document encoding chunks, model batch 64, query blocks of 64, and
-document score blocks of 65,536. Blocking changes execution order only; all
-documents are scored and ties are ordered by document ID.
+The method contract is one float32 row per document and one cosine per
+query-document pair. The MTEB registration exposes the standard
+`EncoderProtocol`; MTEB owns caching, corpus blocking, top-k selection, and
+reranking through its standard wrappers. These execution choices are not model
+parameters and do not change the representation or matching function.
+
+The frozen research evaluation used fixed 4,096-document encoding chunks, model
+batch 64, query blocks of 64, document score blocks of 65,536, and document-ID
+tie ordering. Those settings document how the published result files were
+produced; they are not requirements imposed by the released encoder.
 
 ## Training definition
 
